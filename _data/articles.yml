@@ -3,28 +3,16 @@
 #
 # Be aware that even a small syntax error here can lead to failures in output.
 #
-- title: "V892 Tau: A tidally perturbed circumbinary disc in a triple stellar system"
-  authors: "Antoine Alaguero, Nicolás Cuello, François Ménard, Simone Ceppi, Álvaro Ribas, Rebecca Nealon, Miguel Vioque, Andrés Izquierdo, James Miley, Enrique Macías, Daniel J. Price"
-  abstract: "V892 Tau is a young binary star surrounded by a circumbinary disc that shows hints of an interaction with the low-mass nearby star V892 Tau NE. The goal of this paper is to constrain the orbit of V892 Tau NE and to determine the resulting circumbinary disc dynamics. We present new ALMA observations of the V892 Tau circumbinary disc at a twice higher angular and spectral resolution. We modelled the data with V892 Tau as a triple system and performed a grid of hydrodynamical simulations testing several orbits of the companion. The simulation outputs were then post-processed to build synthetic maps that we compared to the observations. The 12CO emission of the disc shows clear non-Keplerian features such as spiral arms. When comparing the data with our synthetic observations, we interpreted these features as ongoing interactions with the companion. Our simulations indicate that an eccentricity of e ~ 0.5 of the companion is needed to reproduce the observed disc extent and that a mutual inclination of ∆i ~ 60° with the inner binary reproduces the measured disc tilt. In order to explain most of the features of the circumbinary disc, we propose that V892 Tau NE follows an orbit with a mild eccentricity 0.2 < e < 0.5 and a mutual inclination of 30° < ∆i < 60°. Such a misaligned companion suggests the disc is oscillating and precessing with time, stabilising in an intermediate plane with a non-zero mutual inclination with the inner binary. Given the orbital configuration, we show that the stability of future planets is compromised in the second half of the disc once the gas has dissipated."
-  links:
-    - url: "https://ui.adsabs.harvard.edu/abs/2024A%26A...687A.311A/abstract"
-      label: "View on ADS"
-    - url: "/assets/articles/Alaguero+2024-VTau.pdf"
-      label: "Download PDF"
 
 #
-- title: "Circumstellar and Circumbinary Discs in Multiple Stellar Systems"
-  authors: "Nicolás Cuello, Antoine Alaguero, Pedro P. Poblete"
-  abstract: "The interplay between stellar multiplicity and protoplanetary discs represents a cornerstone of modern astrophysics, offering key insights into the processes behind planet formation. Protoplanetary discs act as cradles for planetary systems, yet their evolution and capacity to form planets are profoundly affected by gravitational forces within multiple stellar systems. This review synthesizes recent advancements in observational and theoretical studies to explore the rich diversity of circumstellar and circumbinary discs within multiple stellar systems. We examine how stellar companions shape disc morphology through truncation, spirals, and misalignment. We also outline how dust dynamics and planetesimal formation are impacted by stellar multiplicity. On top of this, observations at a high angular resolution reveal detailed disc structures, while simulations offer key insights into their evolution. Lastly, we consider the implications of stellar multiplicity for planetary system architectures, emphasizing the diversity of planetary outcomes in such environments. Looking ahead, coordinated efforts combining high-resolution observations with advanced numerical models will be critical for unraveling the role of multiple stellar systems in shaping planetary formation and evolution."
+- title: "Probing dust and grain growth in the optically thick circumbinary ring of V892 Tau"
+  authors: "Antoine Alaguero, François Ménard, Nicolás Cuello, Álvaro Ribas, Elena Viscardi, Enrique Macías, Miguel Vioque, James Miley"
+  abstract: "A considerable proportion of young stars belong to multiple star systems. Constraining the planet formation processes in multiple stellar systems is then key to understand the global exoplanet population. This study focuses on investigating the dust reservoir within the triple system V892 Tau. Our objective is to establish constraints on the properties and characteristics of the dust present in the system's circumbinary ring. Based on archival ALMA and VLA data from 0.9 mm to 9.8 mm, we present a multi-wavelength analysis of the ring of V892 Tau. We first studied the spatial variation of the spectral index, before employing 3D full radiative transfer calculations to constrain the ring's geometry and the radial dependence of the dust grain properties. Spectral indices are consistent with non-dust emission in the vicinity of the central binary, and with dust emission in the ring likely remaining optically thick up to 3.0 mm. Our radiative transfer analysis supports these interpretations, yielding a model that reproduces the observed intensities within the 1-sigma uncertainties across all wavelengths. The resulting dust surface density and temperature profiles both decrease with increasing radius, and are in agreement with values reported in the literature. Maximum grain sizes are constrained to 0.2 cm, with a size distribution power-law index -3.5. These results imply that the dust grain fragmentation velocity does not exceed 8 m/s. Whilst our results suggest dust trapping at the cavity edge, they also suggest that tidal perturbations triggered by the central binary limit grain growth within the ring. This highlights the need to further constrain planet formation efficiency in multiple stellar systems, a goal that may be advanced by applying the methodology of this work to a wider sample of systems."
   links:
-    - url: "https://ui.adsabs.harvard.edu/abs/2025Symm...17..344C/abstract"
+    - url: "https://ui.adsabs.harvard.edu/abs/2025arXiv250917424A/abstract"
       label: "View on ADS"
-    - url: "/assets/articles/Cuello+2025-review.pdf"
+    - url: "/assets/articles/Alaguero+2025-VTau.pdf"
       label: "Download PDF"
-
-
-
-
 
 #
 - title: "Asymmetric radiation in binary systems: Implications for disk evolution and chemistry"
@@ -38,13 +26,20 @@
 
 
 #
-- title: "Probing dust and grain growth in the optically thick circumbinary ring of V892 Tau"
-  authors: "Antoine Alaguero, François Ménard, Nicolás Cuello, Álvaro Ribas, Elena Viscardi, Enrique Macías, Miguel Vioque, James Miley"
-  abstract: "A considerable proportion of young stars belong to multiple star systems. Constraining the planet formation processes in multiple stellar systems is then key to understand the global exoplanet population. This study focuses on investigating the dust reservoir within the triple system V892 Tau. Our objective is to establish constraints on the properties and characteristics of the dust present in the system's circumbinary ring. Based on archival ALMA and VLA data from 0.9 mm to 9.8 mm, we present a multi-wavelength analysis of the ring of V892 Tau. We first studied the spatial variation of the spectral index, before employing 3D full radiative transfer calculations to constrain the ring's geometry and the radial dependence of the dust grain properties. Spectral indices are consistent with non-dust emission in the vicinity of the central binary, and with dust emission in the ring likely remaining optically thick up to 3.0 mm. Our radiative transfer analysis supports these interpretations, yielding a model that reproduces the observed intensities within the 1-sigma uncertainties across all wavelengths. The resulting dust surface density and temperature profiles both decrease with increasing radius, and are in agreement with values reported in the literature. Maximum grain sizes are constrained to 0.2 cm, with a size distribution power-law index -3.5. These results imply that the dust grain fragmentation velocity does not exceed 8 m/s. Whilst our results suggest dust trapping at the cavity edge, they also suggest that tidal perturbations triggered by the central binary limit grain growth within the ring. This highlights the need to further constrain planet formation efficiency in multiple stellar systems, a goal that may be advanced by applying the methodology of this work to a wider sample of systems."
+- title: "Circumstellar and Circumbinary Discs in Multiple Stellar Systems"
+  authors: "Nicolás Cuello, Antoine Alaguero, Pedro P. Poblete"
+  abstract: "The interplay between stellar multiplicity and protoplanetary discs represents a cornerstone of modern astrophysics, offering key insights into the processes behind planet formation. Protoplanetary discs act as cradles for planetary systems, yet their evolution and capacity to form planets are profoundly affected by gravitational forces within multiple stellar systems. This review synthesizes recent advancements in observational and theoretical studies to explore the rich diversity of circumstellar and circumbinary discs within multiple stellar systems. We examine how stellar companions shape disc morphology through truncation, spirals, and misalignment. We also outline how dust dynamics and planetesimal formation are impacted by stellar multiplicity. On top of this, observations at a high angular resolution reveal detailed disc structures, while simulations offer key insights into their evolution. Lastly, we consider the implications of stellar multiplicity for planetary system architectures, emphasizing the diversity of planetary outcomes in such environments. Looking ahead, coordinated efforts combining high-resolution observations with advanced numerical models will be critical for unraveling the role of multiple stellar systems in shaping planetary formation and evolution."
   links:
-    - url: "https://ui.adsabs.harvard.edu/abs/2025arXiv250917424A/abstract"
+    - url: "https://ui.adsabs.harvard.edu/abs/2025Symm...17..344C/abstract"
       label: "View on ADS"
-    - url: "/assets/articles/Alaguero+2025-VTau.pdf"
+    - url: "/assets/articles/Cuello+2025-review.pdf"
       label: "Download PDF"
 
-#
+- title: "V892 Tau: A tidally perturbed circumbinary disc in a triple stellar system"
+  authors: "Antoine Alaguero, Nicolás Cuello, François Ménard, Simone Ceppi, Álvaro Ribas, Rebecca Nealon, Miguel Vioque, Andrés Izquierdo, James Miley, Enrique Macías, Daniel J. Price"
+  abstract: "V892 Tau is a young binary star surrounded by a circumbinary disc that shows hints of an interaction with the low-mass nearby star V892 Tau NE. The goal of this paper is to constrain the orbit of V892 Tau NE and to determine the resulting circumbinary disc dynamics. We present new ALMA observations of the V892 Tau circumbinary disc at a twice higher angular and spectral resolution. We modelled the data with V892 Tau as a triple system and performed a grid of hydrodynamical simulations testing several orbits of the companion. The simulation outputs were then post-processed to build synthetic maps that we compared to the observations. The 12CO emission of the disc shows clear non-Keplerian features such as spiral arms. When comparing the data with our synthetic observations, we interpreted these features as ongoing interactions with the companion. Our simulations indicate that an eccentricity of e ~ 0.5 of the companion is needed to reproduce the observed disc extent and that a mutual inclination of ∆i ~ 60° with the inner binary reproduces the measured disc tilt. In order to explain most of the features of the circumbinary disc, we propose that V892 Tau NE follows an orbit with a mild eccentricity 0.2 < e < 0.5 and a mutual inclination of 30° < ∆i < 60°. Such a misaligned companion suggests the disc is oscillating and precessing with time, stabilising in an intermediate plane with a non-zero mutual inclination with the inner binary. Given the orbital configuration, we show that the stability of future planets is compromised in the second half of the disc once the gas has dissipated."
+  links:
+    - url: "https://ui.adsabs.harvard.edu/abs/2024A%26A...687A.311A/abstract"
+      label: "View on ADS"
+    - url: "/assets/articles/Alaguero+2024-VTau.pdf"
+      label: "Download PDF"
