@@ -11,10 +11,11 @@
     --primary-color: #DCD7D0;
     --secondary-color: #F2C0BA;
     --background-color: #425A71;
-    --navbar-color: #5B7B9A;
+    --navbar-color: #425A71;
     --links-color: #F8624F;
 }
 
+/* #5B7B9A old navbar color
 
 /* Main structure */
 body {
