@@ -21,16 +21,16 @@ body {
     margin: 60px auto;
     width: 70%;
     background-color: var(--background-color);
-    background-image: linear-gradient(
-      90deg,
-      hsl(209deg 26% 35%) 1%,
-      hsl(209deg 26% 39%) 63%,
-      hsl(209deg 26% 44%) 80%,
-      hsl(210deg 26% 48%) 90%,
-      hsl(260deg 18% 62%) 95%,
-      hsl(332deg 31% 72%) 98%,
-      hsl(6deg 68% 84%) 100%
-    );
+/*    background-image: linear-gradient(*/
+/*      90deg,*/
+/*      hsl(209deg 26% 35%) 1%,*/
+/*      hsl(209deg 26% 39%) 63%,*/
+/*      hsl(209deg 26% 44%) 80%,*/
+/*      hsl(210deg 26% 48%) 90%,*/
+/*      hsl(260deg 18% 62%) 95%,*/
+/*      hsl(332deg 31% 72%) 98%,*/
+/*      hsl(6deg 68% 84%) 100%*/
+/*    );*/
 }
 
 a {
@@ -60,16 +60,16 @@ p.center {
 .navbar {
   width: 100%;
   background-color: var(--navbar-color);
-  background-image: linear-gradient(
-    90deg,
-    hsl(209deg 26% 35%) 1%,
-    hsl(209deg 26% 39%) 63%,
-    hsl(209deg 26% 44%) 80%,
-    hsl(210deg 26% 48%) 90%,
-    hsl(260deg 18% 62%) 95%,
-    hsl(332deg 31% 72%) 98%,
-    hsl(6deg 68% 84%) 100%
-  );
+/*  background-image: linear-gradient(*/
+/*    90deg,*/
+/*    hsl(209deg 26% 35%) 1%,*/
+/*    hsl(209deg 26% 39%) 63%,*/
+/*    hsl(209deg 26% 44%) 80%,*/
+/*    hsl(210deg 26% 48%) 90%,*/
+/*    hsl(260deg 18% 62%) 95%,*/
+/*    hsl(332deg 31% 72%) 98%,*/
+/*    hsl(6deg 68% 84%) 100%*/
+/*  );*/
   overflow: auto;
   display: flex;
   align-content: center;
