@@ -1,0 +1,29 @@
+# ------------------------------------------------------------------
+#  Education, shown on the About page. NEWEST at the TOP.
+#
+#  Fields
+#    when      year or years
+#    degree    one or more degrees obtained
+#    where     institution, city, country
+# ------------------------------------------------------------------
+
+- when: "2025"
+  degree:
+    - PhD in Astrophysics
+  where: Université Grenoble Alpes, Grenoble, France
+
+- when: "2022"
+  degree:
+    - Master's degree in Astrophysics
+    - Magistère degree in Physics
+  where: Université Grenoble Alpes, Grenoble, France
+
+- when: "2020"
+  degree:
+    - Bachelor's degree in Physics
+  where: Université Grenoble Alpes, Grenoble, France
+
+- when: "2017 – 2019"
+  degree:
+    - Maths-Physics Preparation Programme
+  where: Lycée Camille Vernet, Valence, France

@@ -1,0 +1,54 @@
+# ------------------------------------------------------------------
+#  Positions and work experience, shown on the About page.
+#  Put the NEWEST entry at the TOP of its section.
+#
+#  Fields
+#    when      free text, e.g. "September 2026 – present"
+#    role      e.g. "Post-doctoral researcher"
+#    where     institution, city, country
+#    topic     research topic (optional)
+#    note      extra line, e.g. supervisors (optional)
+# ------------------------------------------------------------------
+
+research:
+  - when: September 2026 – present
+    role: Fixed-term researcher
+    where: INAF – Osservatorio Astrofisico di Arcetri, Florence, Italy
+    topic: Planet formation in early-age systems
+
+  - when: October 2025 – August 2026
+    role: Post-doctoral researcher
+    where: Institut de Planétologie et d'Astrophysique de Grenoble (IPAG), Grenoble, France
+    topic: Planet formation in multiple systems
+
+  - when: October 2022 – September 2025
+    role: PhD
+    where: Institut de Planétologie et d'Astrophysique de Grenoble (IPAG), Grenoble, France
+    topic: Planet formation in multiple systems
+    note: Supervised by N. Cuello and F. Ménard
+
+  - when: March – June 2022
+    role: Internship
+    where: Institut de Planétologie et d'Astrophysique de Grenoble (IPAG), Grenoble, France
+    topic: Planet formation with the ELT
+    note: Supervised by F. Ménard and M. Benisty
+
+  - when: June – July 2021
+    role: Internship
+    where: Institut de Planétologie et d'Astrophysique de Grenoble (IPAG), Grenoble, France
+    topic: Disc dynamics in triple systems
+    note: Supervised by N. Cuello
+
+teaching:
+  - when: September 2023 – January 2024
+    role: Teaching of geometrical optics to first-year bachelor students
+    where: Université Grenoble Alpes, Grenoble, France
+
+other:
+  - when: 2019 – 2022, June to August each year
+    role: Student job, self-service employee
+    where: Supermarket E. Leclerc, Aubenas, France
+
+  - when: 2015 – 2018, June to August each year
+    role: Student job, self-service employee
+    where: Supermarket Intermarché, Villeneuve-de-Berg, France

@@ -1,32 +1,51 @@
-# Name of website
+# ------------------------------------------------------------------
+#  Site settings. Edit the values below; see README.md for how to
+#  add new papers, talks, positions and so on.
+# ------------------------------------------------------------------
+
 title: Antoine Alaguero
+description: Researcher in astrophysics at INAF – Osservatorio Astrofisico di Arcetri, working on planet formation.
+lang: en
 
-# Your name to show in the footer
-author: Antoine Alaguero
+markdown: kramdown
 
-#
-markdown : kramdown
+# Shown on the home page and in the page footer
+author:
+  name: Antoine Alaguero
+  role: Fixed-term researcher in astrophysics
+  institute: INAF – Osservatorio Astrofisico di Arcetri
+  institute_url: https://www.arcetri.inaf.it
+  city: Florence, Italy
+  email: antoine.alaguero@inaf.it
+  cv_pdf: /assets/others/CV_ALAGUERO_2025.pdf
 
-# Theme of the website
-#remote_theme : millenial#jekyll-theme-cayman
+# Links shown under your name. Remove a line to hide it.
+links:
+  - label: Email
+    url: mailto:antoine.alaguero@inaf.it
+  - label: ORCID
+    url: https://orcid.org/0009-0001-7840-0536
+  - label: ADS
+    url: "https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=%20%20author%3A%22%5EAlaguero%2CA%22&sort=date%20desc%2C%20bibcode%20desc&p_=0"
+  - label: GitHub
+    url: https://github.com/alagueroa
+  - label: X / Twitter
+    url: https://twitter.com/alagueroa
 
-# Quick description
-description : PhD Student at IPAG
+# Top menu, in order
+nav:
+  - title: About
+    url: /about/
+  - title: Science
+    url: /science/
+  - title: Papers
+    url: /highlights/
 
 collections:
   articles:
     output: true
     permalink: /:collection/:path/
 
-#####################################
-# --- Footer social media links --- #
-#####################################
-
-# Select the social network links that you want to show in the footer.
-# Uncomment the links you want to show and add your information to each one.
-#social-network-links:
- #email: "antoine.alaguero@univ-grenoble-alpes.fr"
-#  rss: true  # remove this line if you don't want to show an RSS link at the bottom
-#  facebook: deanattali
- #github: AlagueroA
- #twitter: @AlagueroA
+exclude:
+  - README.md
+  - pages/

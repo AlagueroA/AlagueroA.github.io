@@ -1,27 +1,21 @@
 ---
 layout: default
-title: Highlights
+title: Papers
+description: Recent papers by Antoine Alaguero on planet formation in multiple stellar systems.
 ---
-<!--<div class="blurb">-->
-<!--	<h1>Planet formation folks, you're at the right place.</h1>-->
-<!--	<p>Find below a list of my most recent articles.</p>-->
-<!--</div><!-- /.blurb -->
+{%- comment -%}
+  The papers come from _data/articles.yml. To add one, edit that file.
+{%- endcomment -%}
+{% assign ads = site.links | where: "label", "ADS" | first %}
+{% assign orcid = site.links | where: "label", "ORCID" | first %}
 
+<header class="page-head">
+  <h1>Papers</h1>
+  <p>Recent papers I have led or contributed to. The complete list is on <a href="{{ ads.url }}">ADS</a> and <a href="{{ orcid.url }}">ORCID</a>.</p>
+</header>
 
-
-
-
-<h1>Scientific Highlights</h1>
-
-<div class="article-wrapper">
+<div class="paper-list paper-list-full">
   {% for article in site.data.articles %}
-        <p class="article-title">{{ article.title }}</p>
-        <p class="article-authors">{{ article.authors }}</p>
-        <p class="article-abstract">{{ article.abstract }}</p>
-        {% for link in article.links %}
-            <a class="article-links" href="{{ link.url }}" target="_blank">{{ link.label }}</a>
-            {% unless forloop.last %} | {% endunless %}
-        {% endfor %}
-    <hr>
+    {% include paper.html paper=article %}
   {% endfor %}
 </div>

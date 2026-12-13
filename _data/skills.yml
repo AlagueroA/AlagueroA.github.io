@@ -1,0 +1,49 @@
+# ------------------------------------------------------------------
+#  Skills, expertise and languages, shown on the About page.
+# ------------------------------------------------------------------
+
+# level: 1 to 5
+languages:
+  - name: French
+    level: 5
+  - name: English
+    level: 4
+  - name: Italian
+    level: 2
+
+expertise:
+  - group: Codes
+    items:
+      - name: Python
+      - name: Fortran
+      - name: LaTeX
+  - group: Software
+    items:
+      - name: Phantom
+        url: https://phantomsph.readthedocs.io/en/latest/index.html
+      - name: MCFOST
+        url: https://ipag.osug.fr/~pintec/mcfost/docs/html/overview.html
+      - name: CASA
+        url: https://casadocs.readthedocs.io/en/stable/
+  - group: Techniques
+    items:
+      - name: Hydrodynamics
+      - name: Radiative transfer
+      - name: Interferometry
+      - name: Optical telescopes
+
+professional:
+  - name: Teamwork
+    text: "I work as a member of the ERC project Stellar-MADE, which relies on efficient communication between team members and collaborators to get the best scientific results."
+  - name: Outreach
+    text: "Talking about what I like comes naturally to me. Astrophysics being one of my passions, I like to explain it simply and make it as accessible as possible. I have taken part in several outreach initiatives, such as Pint of Science, radio podcasts and public observing nights."
+  - name: Bringing people together
+    text: "Laboratories should be lively places, where people thrive and connect. I like to believe that a lively lab contributes to good research, and taking part in the life of the lab is my way of promoting people's well-being. To date, I have led several initiatives at lab level, such as weekly football games, weekly team meetings and yearly PhD days."
+
+personal:
+  - name: Ambitious
+    text: "From a young age, I have been captivated by the mysteries of space. The desire to study them emerged early and grew into a dream that has guided my academic path. Like a dog relentlessly chasing a bone, I put everything I can into exploring my scientific interests. This has let me pursue high-reaching science, favouring the quality of results over publishing rate."
+  - name: Open-minded
+    text: "I believe I have a lot to learn from others, which is why I always welcome advice, feedback and constructive criticism as essential tools for refining my work and adapting to the evolving landscape of astrophysics. Beyond my own development, I am committed to fostering a culture of inclusivity and social justice within the academic community. In this context, I prioritise active listening and have earned a reputation as a trustworthy and reliable colleague and friend."
+  - name: Versatile
+    text: "People like to say I can easily blend into any social group. I don't know how true this is, but I know that I adapt quickly to new working conditions. Be it new software, new collaborations or a new workplace, I am at ease with novelty. Over time, I have built up an arsenal of software and techniques that lets me cover a wide variety of topics in planet formation."

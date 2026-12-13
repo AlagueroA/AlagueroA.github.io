@@ -1,105 +1,67 @@
 ---
 layout: default
 title: Science
+description: Planet formation in multiple stellar systems – the research of Antoine Alaguero.
 ---
 
+<header class="page-head">
+  <h1>Planet formation in multiple stellar systems</h1>
+  <p>I worked on this during my PhD (2022–2025) with Nicolás Cuello and François Ménard, as part of the <a href="https://nicolascuello.github.io/Stellar-MADE/">Stellar-MADE ERC project</a> at the <a href="https://ipag.osug.fr">Institut de Planétologie et d'Astrophysique de Grenoble</a>. Since September 2026, I have been working on planet formation in early-age systems at INAF – Osservatorio Astrofisico di Arcetri.</p>
+</header>
 
-<h1>Planet formation in multiple systems</h1>
-<p class="phd-title">Planet formation in multiple stellar systems</p>
-<p class="phd-randomtxt">collaborators</p><p class="phd-supervisors">Nicol&aacutes Cuello, François M&eacutenard</p>
-<p class="phd-randomtxt">as part of the </p><a class="phd-links" href="https://nicolascuello.github.io/Stellar-MADE/">Stellar-MADE ERC project</a> <p class="phd-randomtxt">at </p><a class="phd-links" href="https://ipag.osug.fr">Institut de Planétologie et d'Astrophysique de Grenoble, Grenoble, France</a>
+<article class="prose">
+  <section>
+    <h2>Context</h2>
+    <p>When stars form, material accumulates in a disc in their surroundings. The fraction of dust contained in that material eventually grows into planets over hundreds of thousands of years, which is why the disc is called “protoplanetary”. One can easily imagine that how this growth occurs depends on the properties of the protoplanetary disc: for example, more massive discs are thought to form more massive planets. But growth also depends on the disc dynamics, that is, on how the disc moves: a “turbulent” disc, for instance, results in high-velocity collisions between dust particles, preventing their growth. Understanding protoplanetary disc dynamics is therefore a key step towards understanding how planets form.</p>
+    <p>It is now commonly accepted that stars are born multiple, in pairs of two, three, four or even more. And while the planet formation process seems well understood for stars in isolation, everything becomes complicated in multiple stellar systems. First, you can now have a protoplanetary disc around any star or group of stars of the system. A disc around one star, and another around two stars? No problem: you can combine the configurations to make it more fun. Second, in multiple stellar systems several kinematic effects resulting from the star–disc gravitational interactions are expected to modify the dynamics of the disc(s). They produce substructures inside the disc(s) and, as a result, modify the local planet formation conditions.</p>
+  </section>
 
+  <section>
+    <h2>Aims</h2>
+    <ul class="questions">
+      <li>How is the planet formation process shaped by stellar multiplicity?</li>
+      <li>Where are the planet formation sites in multiple stellar systems?</li>
+      <li>What are the dust properties in multiple stellar systems?</li>
+    </ul>
+    <p>My first goal was to characterise discs in typical multiple systems, both observationally and numerically, to assess their dynamical response to stellar multiplicity. By comparing actual observations to numerical simulations (hydrodynamics and radiative transfer), I aimed to understand to what extent multiplicity shapes disc morphology and dynamics in young stellar systems.</p>
+    <p>Once the dust dynamics are properly understood, the second step is to understand to what extent they affect dust growth. To do so, I combine hydrodynamical simulations with a dust growth algorithm, post-processed with a radiative transfer code. This highlights the regions where dust particles either fragment or stick together, and thus the regions where planets are favoured to form in multiple stellar systems.</p>
+  </section>
 
-<div class="phd-box">
-    <div class="phd-box-title">
-        <p>Context</p>
-    </div>
-    
-    <div class="phd-box-text">
-        <p>When stars form, material accumulates in a disc in their surroundings. The fraction of dust contained in that material eventually grow into planets over hundreds of thousands of years, making the disc called 'protolpanetary'. One can easily imagine that how this growth occurs depends on the properties of the protoplanetary disc : for example, more massive disc are thought to form massive planets. But this growing phenomenon also depends on the disc dynamics, ie on how the disc moves : for instance, a 'turbulent' disc will result in high-velocity collisions between dust particles, preventing their growth. Then, understanding protoplanetary disc dynamics is then a key step to understand how planets form.</p>
+  <section>
+    <h2>Methods</h2>
+    <p>To understand how planet formation proceeds, one first needs to observe actual systems to obtain data. These data are then used to constrain analytical or numerical models. Observations and modelling need to work in concert to fully understand how planets form.</p>
 
+    <h3>Observations</h3>
+    <p>With a typical radius of around 50 astronomical units, protoplanetary discs are monstrously large. However, given their enormous distance from Earth, they are not easy to see clearly. Solving that problem requires angular resolution, and the bigger a telescope's mirror, the greater its angular resolution. But to resolve a protoplanetary disc at the level of detail needed, and to see the dust emission directly, one would need mirrors kilometres across…</p>
+    <p>Fortunately, instruments such as the Atacama Large Millimeter/submillimeter Array (ALMA) mimic the effect of such large mirrors thanks to interferometry. ALMA is a wonderful instrument, of primordial importance for the study of protoplanetary discs. Not only does it offer the best angular resolution in the world, it also lets us study several aspects of a disc at once. With ALMA you can image the dust emission of a young stellar system, but you also have access to the emission of molecular gas. And since molecular gas emission depends heavily on the local gas velocity, it gives direct access to the kinematics of the protoplanetary disc.</p>
+    <p>This is why I used ALMA archival data, as well as new ALMA observations, during my PhD. By targeting relevant young multiple systems, I aim to shed light on protoplanetary disc dynamics in these systems.</p>
+  </section>
+</article>
 
-        <p>It is now commonly accepted that stars are born multiples, namely in pairs of two, three, four, or even more. And if the planet formation process seems well understood for stars in isolation, everything becomes complicated when it comes to multiple stellar systems. As a first consequence, you can now have a protoplanetary disc around any star or group of stars of the system. A disc around one star, and another around two stars ? No problem, you can combine the configurations to make it more fun. As a second consequence, in multiple stellar systems several kinematic effects resulting from the star-disc gravitational intractions are expected to modify the disc(s) dynamics. It produces substructures inside the disc(s) and modifies the local planet formation conditions as a result.</p>
-    </div>
-</div>
+<figure class="figure-row">
+  <div class="figure-row-images">
+    <img src="{{ '/assets/images/V892Tau_dust.png' | relative_url }}" width="1238" height="1242" loading="lazy" alt="ALMA dust intensity map of V892 Tau: an inclined bright ring with a 65 au scale bar.">
+    <img src="{{ '/assets/images/V892Tau_gasi.png' | relative_url }}" width="1238" height="1242" loading="lazy" alt="ALMA gas intensity map of V892 Tau, showing extended emission around the disc, with a 130 au scale bar.">
+    <img src="{{ '/assets/images/V892Tau_gasv.png' | relative_url }}" width="1238" height="1242" loading="lazy" alt="ALMA gas velocity map of V892 Tau: one side of the disc in blue, approaching, the other in red, receding.">
+  </div>
+  <figcaption>V892 Tau seen with ALMA: dust intensity, gas intensity and gas velocity.</figcaption>
+</figure>
 
-<div class="phd-box">
-    <div class="phd-box-title">
-        <p>Aims</p>
-    </div>
-    <div class="phd-box-text">
-        <p><i>How is the planet formation process shaped by stellar multiplicity ? What are the planet formation sites in multiple stellar systems ? What are the dust properties in multiple stellar systems ?</i></p>
-    </div>
+<article class="prose">
+  <section>
+    <h3>Numerical simulations</h3>
+    <p>The bulk of the disc dynamics in single-star systems is fairly well described by a set of differential equations that can be solved analytically under reasonable assumptions. In multiple stellar systems, however, the symmetry of the problem is broken, which makes it far more difficult to solve. Characterising the disc dynamics, shaped by the interactions with the stars, becomes a challenge that can be cracked analytically for only a few configurations (coplanar systems, for example). To unveil the disc dynamics across a diversity of multiple stellar systems, one has to solve the equations of disc (hydro)dynamics numerically.</p>
+    <p>Many codes solve these equations, each in its own way. The code I use is Phantom. It represents the disc (that is, the fluid) as a collection of particles, each carrying properties such as mass, velocity and energy. These particles interact with each other through smoothing functions, which average the properties over a given region, allowing fluid properties such as density and pressure to be computed. Phantom is particularly useful for modelling complex, dynamic and asymmetric systems, such as young multiple stellar systems.</p>
+    <p>Such codes give access to the local and dynamical properties of the disc over time. Because discs evolve over millions of years, observations are only a snapshot in time and cannot provide some of this information. Hydrodynamical simulations unveil the dynamical evolution of systems. In young multiple stellar systems, this lets us understand in detail the interactions between the stars and the discs, and the structures they imprint in the discs.</p>
+    <p>Finally, the outputs of hydrodynamical simulations can be post-processed into synthetic observations. This is done with a radiative transfer code such as MCFOST, which lights up the stars, and then by adding the instrumental effects to the image with software such as CASA. The result can be compared directly with actual observations.</p>
+  </section>
+</article>
 
-    <div class="phd-box-text">
-        <p>My first goal is to characterize discs in typical multiple systems both observationnally and numerically to assess their dynamical response to stellar multiplicity. Comparing actual observations to numerical simulations (Hydrodynamical+Radiative Transfer), I aim to understand to what extent multiplicity shapes disc morphology and dynamics in young stellar systems.</p>
-
-        <p>Once the dust dynamics properly understood, the second step is to understand to what extent these dynamics impact the dust growth. In order to do so, I will use a combination of hydrodynamical simulations and dust growth algorithm, processed with a radiative transfer code. In this way, I will highlight the regions where dust particles either fragment or agglomerate, and thus the favored regions for planets to form in multiple stellar systems.</p>
-    </div>
-</div>
-
-
-<div class="phd-box">
-    <div class="phd-box-title">
-        <p>Methods</p>
-    </div>
-
-    <div class="phd-box-text">
-        <p>To have insights on how the planet formation process occurs, one first need to observe actual system to obtain data. These data will then be used to constrain (analytical or numerical) models. Then, observations and modelling need to work in concert to fully understand how planets form.</p>
-    </div>
-
-    <div class="phd-box-subtitle">
-        <p>Observations</p>
-    </div>
-
-    <div class="phd-box-text">
-        <p>With a typical radius of around 50 astronomical units, protoplanetary discs are monstruously large. However, given the enormous distance at which they stand from Earth, protoplanetary are not easy to clearly see. In order to solve that problem, one needs angular resolution. And when you have a telescope, the bigger the mirror, the greater the angular resolution. But at the level of details needed to resolve the protoplanetary disc, and if you want to see the dust emission directly, one would need kilometer-large mirrors...</p>
-
-        <p>Fortunately, instruments such as the Atacama Large sub-millimeter/Millimeter Array (ALMA) allow to mimic the effects of such large mirrors thanks to the interferometry technique. ALMA is a wonderful instrument, and one of primordial importance for the study of protoplanetary discs. Not only it offers the best angular resolution in the world, but it also allows to study multiple aspects of the discs at once. Indeed, with ALMA you can image the dust emission of a young stellar system, but you can also have access to the emission of molecular gas. And as molecular gas emission heavily depends on the local gas velocity, it creates a direct access to the kinematics of the protoplanetary disc.</p>
-
-        <p>This is why I will use ALMA archival data and ask for new ALMA data during my PhD. Targetting young multiple systems of relevance, I hope to shed light on protoplanetary discs dynamics in these systems.</p>
-
-        <div class="row">
-            <div class="column_3">
-                <img src="{{ '/assets/images/V892Tau_dust.png' | relative_url }}" alt="V892 Tau dust" height=300>
-            </div>
-            <div class="column_3">
-                <img src="{{ '/assets/images/V892Tau_gasi.png' | relative_url }}" alt="V892 Tau gasint" height=300>
-            </div>
-            <div class="column_3">
-                <img src="{{ '/assets/images/V892Tau_gasv.png' | relative_url }}" alt="V892 Tau gasvel" height=300>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="phd-box-subtitle">
-        <p>Numerical simulations</p>
-    </div>
-
-    <div class="phd-box-text">
-        <p>The bulk of the disc dynamics in a single star systems is fairly well described by a set of differential euqations that can be solved analytically under reasonable assumptions. But when it comes to multiple stellar systems, the symmetry of the problem is broken which makes it way more difficult to solve. Indeed, characterizing the disc dynamics (impacted by the interactions with the stars) becomes a challenge that can be cracked for a few configurations of systems only (coplanar systems for example). If we want to unveil the disc dynamics in a diversity of multiple stellar systems, one has to solve numerically the equations of the disc (hydro)dynamics.</p>
-
-
-        <p>Many codes are designed to solve these equations, each in their own way. The code I will use is the code Phantom. It represents the disc (ie the fluid) as a collection of particles, each carrying properties like mass, velocity, and energy. These particles interact with each other (through smoothing functions, which average the properties over a defined region), allowing for the calculation of fluid properties like density and pressure. Phantom is particularly useful for modelling complex, dynamic, and asymmetric systems, such as young multiple stellar systems.</p>
-
-        <p>Using such codes allows to access the local and dynamical informations of the disc over time. Because discs evolve over millions of years, observations cannot grant some of these informations, but are only a snapshot in time. Hydrodynamical simulations unveil the dynamical evolution of systems. In the case of young multiple stellar systems, this allows to understand in details the interactions between the stars and the discs in the system, and the resulting structures they imprint in the discs.</p>
-
-        <p>Finally, one can then post-process the outputs of hydrodynmical simulations to turn them into fake observations. It is done by using a radiative transfer code such as MCFOST to light up the stars, and then by adding the instrumental effects on the image with softwares such as CASA for example. Doing so, it allows for a direct comparison with actual observations.</p>
-
-
-        <div class="row">
-            <div class="column_3">
-                <img src="{{ '/assets/images/hydro_DD.png' | relative_url }}" alt="DD Tau hydro" height=300>
-            </div>
-            <div class="column_3">
-                <img src="{{ '/assets/images/rt_DD.png' | relative_url }}" alt="DD Tau rt" height=300>
-            </div>
-            <div class="column_3">
-                <img src="{{ '/assets/images/synth_obs_DD.png' | relative_url }}" alt="DD Tau synth obs" height=300>
-            </div>
-        </div>
-    </div>
-    </div>
-</div>
-
+<figure class="figure-row">
+  <div class="figure-row-images">
+    <img src="{{ '/assets/images/hydro_DD.png' | relative_url }}" width="550" height="558" loading="lazy" alt="Hydrodynamical simulation with Phantom: two discs, one around each star.">
+    <img src="{{ '/assets/images/rt_DD.png' | relative_url }}" width="550" height="558" loading="lazy" alt="Radiative transfer post-processing with MCFOST of the same two discs.">
+    <img src="{{ '/assets/images/synth_obs_DD.png' | relative_url }}" width="550" height="558" loading="lazy" alt="Synthetic observation of the two discs made with CASA.">
+  </div>
+  <figcaption>From simulation to synthetic observation, for DD Tau: hydrodynamics with Phantom, radiative transfer with MCFOST, instrumental effects with CASA.</figcaption>
+</figure>

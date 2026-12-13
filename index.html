@@ -1,72 +1,47 @@
 ---
 layout: default
-title: Homepage
+title: Home
 ---
-<div class="blurb">
-    <h1>Hello dear traveler, my name is Antoine Alaguero!</h1>
-    <p>Welcome on my personal website, where I hope you will find answers to your questions among the various information about me, myself, but also I.<br><br><br>
-    Here you can read about : <br><br>
-    </p>
-    
-    <div class="row">
-        <div class="column_3">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="/about"><lord-icon
-                    src="https://cdn.lordicon.com/iuaevrjs.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a style="font-size: 21px; font-weight: 600; color: #DCD7D0" href="/about">me</a></div>
-            </div>
-        </div>
-        <div class="column_3">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="/phd"><lord-icon
-                    src="https://cdn.lordicon.com/ghhwiltn.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a style="font-size: 21px; font-weight: 600; color: #DCD7D0" href="/science">my science</a></div>
-            </div>
-        </div>
-        <div class="column_3">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="/highlights"><lord-icon
-                    src="https://cdn.lordicon.com/qhsqomjd.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a style="font-size: 21px; font-weight: 600; color: #DCD7D0" href="/highlights">my papers</a></div>
-            </div>
-        </div>
-    </div>
-</div><!-- /.blurb -->
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="hero-name">Antoine Alaguero</h1>
+    <p class="hero-role">{{ site.author.role }} at <a href="{{ site.author.institute_url }}">{{ site.author.institute }}</a>, {{ site.author.city }}.</p>
+    <p class="hero-lede">I study planet formation, especially in young multiple stellar systems: how companion stars shape the discs of gas and dust in which planets grow.</p>
+    <ul class="link-list">
+      {% for link in site.links %}
+      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<div class="row">
-    <div class="column_2">
-        <img src="{{ '/assets/images/raccoonbread-crop.png' | relative_url }}" alt="Large Left raccoon" class="raccoon-image">
-    </div>
-    <div class="column_2">
-        <p style="font-size: 25"> "Unleash the raccoon inside you." </p>
-    </div>
-</div>
+  <figure class="hero-figure">
+    <img src="{{ '/assets/images/V892Tau_ring.jpg' | relative_url }}" width="720" height="720"
+         alt="An inclined, glowing ring of dust, bright yellow-orange at its centre line and fading to purple at its edges, around a dark central cavity.">
+    <div class="colorbar" aria-hidden="true"></div>
+    <figcaption>The dust ring around the triple system V892 Tau, observed with ALMA.</figcaption>
+  </figure>
+</section>
 
+<section class="home-section">
+  <h2>Latest papers</h2>
+  <div class="paper-list">
+    {% for article in site.data.articles limit: 3 %}
+      {% include paper.html paper=article short=true %}
+    {% endfor %}
+  </div>
+  <p class="more"><a href="{{ '/highlights/' | relative_url }}">All papers, with abstracts</a></p>
+</section>
+
+<section class="home-section">
+  <h2>On this site</h2>
+  <dl class="site-map">
+    <div><dt><a href="{{ '/about/' | relative_url }}">About</a></dt><dd>CV, talks and conferences, outreach, skills.</dd></div>
+    <div><dt><a href="{{ '/science/' | relative_url }}">Science</a></dt><dd>What I study, and how: ALMA observations and numerical simulations.</dd></div>
+    <div><dt><a href="{{ '/highlights/' | relative_url }}">Papers</a></dt><dd>Recent papers, with abstracts and PDFs.</dd></div>
+  </dl>
+</section>
+
+<aside class="raccoon">
+  <img src="{{ '/assets/images/raccoon-small.png' | relative_url }}" width="341" height="360" alt="A raccoon standing on its hind legs, eating a slice of bread.">
+  <p>“Unleash the raccoon inside you.”</p>
+</aside>

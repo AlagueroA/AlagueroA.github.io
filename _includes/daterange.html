@@ -1,0 +1,19 @@
+{%- comment -%}
+  Prints a date or a date range from start / end (YYYY-MM-DD):
+  "28 January 2026", "27–31 July 2026", "30 September – 4 October 2024".
+{%- endcomment -%}
+{%- assign s = include.start -%}
+{%- assign e = include.end -%}
+{%- if e == nil or e == s -%}
+{{ s | date: "%-d %B %Y" }}
+{%- else -%}
+  {%- assign sy = s | date: "%Y" -%}{%- assign ey = e | date: "%Y" -%}
+  {%- assign sm = s | date: "%m" -%}{%- assign em = e | date: "%m" -%}
+  {%- if sy != ey -%}
+{{ s | date: "%-d %B %Y" }} – {{ e | date: "%-d %B %Y" }}
+  {%- elsif sm != em -%}
+{{ s | date: "%-d %B" }} – {{ e | date: "%-d %B %Y" }}
+  {%- else -%}
+{{ s | date: "%-d" }}–{{ e | date: "%-d %B %Y" }}
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,53 @@
+# ------------------------------------------------------------------
+#  Outreach and organisation of events, shown on the About page.
+#  NEWEST at the TOP of each section.
+#
+#  Fields
+#    when      free text
+#    what      title of the activity
+#    where     place (optional)
+#    details   one or two sentences (optional). Markdown links work:
+#              [text](https://link)
+# ------------------------------------------------------------------
+
+outreach:
+  - when: 2024 – 2026
+    what: Solarigraphy project
+    where: Grenoble, France
+    details: "In collaboration with P. Michelin and the Stellar-MADE project, we developed long-exposure photographs of the Sun's paths. This led to a successful [public exhibition](https://www.osug.fr/grand-public/rendez-vous-publics/exposition-temporaire-solarigraphie-photographier-le-monde-sur-le-temps-long.html) in Grenoble."
+
+  - when: March 2025
+    what: Livestream on planet formation
+    where: Twitch / Auroralpes, France
+
+  - when: October 2022 – August 2025
+    what: Public telescope sessions
+    where: IPAG, Grenoble, France
+
+  - when: 2023 – 2024
+    what: Outreach comic on the ERC project Stellar-MADE
+    where: Grenoble, France
+    details: "With N. Cuello and others, I helped create a comic explaining the main topics of Stellar-MADE. I also took part in a city radio programme on the place of science in comics, based on this experience."
+
+  - when: November 2023
+    what: Outreach seminar open to the entire laboratory
+    where: IPAG, Grenoble, France
+
+  - when: May 2023
+    what: Pint of Science festival
+    where: Grenoble, France
+    details: "Outreach presentation in a bar, with N. Cuello."
+
+organisation:
+  - when: September 2023 – September 2025
+    what: Running and co-organising the ODYSSEY weekly group meetings
+    where: IPAG, Grenoble, France
+
+  - when: September 2023 – August 2025
+    what: Captain of the Red Star IPAG football team
+    where: IPAG, Grenoble, France
+    details: "More than 30 different players, weekly training, a yearly university tournament, mixed results."
+
+  - when: November 2023 and November 2024
+    what: Co-organisation of the laboratory PhD Day
+    where: IPAG, Grenoble, France

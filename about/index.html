@@ -1,814 +1,222 @@
 ---
 layout: default
 title: About
+description: CV of Antoine Alaguero – positions, education, talks, outreach and skills.
 ---
+{%- comment -%}
+  Everything on this page comes from the files in _data/.
+  To add an entry, edit the matching file there (see README.md);
+  you should not need to touch this page.
+{%- endcomment -%}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="main.css">
-    <title>CV</title>
-</head>
-<body>
-    <div class="row">
-        <div class="column_2">
-            {% include profilecard.html %} 
-        </div>
-        <div class="column_2">
-            <p><i style="font-weight:300"> "I am a french 27 years old fixed-term researcher in astrophysics working at INAF Arcetri, Italy, on planet formation." </i></p>
-            
-            <div class="arrow-container">
-                <div class="arrow">
-                    <svg width="100" height="20" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="0" y1="10" x2="80" y2="10" stroke="#DCD7D0" stroke-width="2"/>
-                        <polygon points="80,5 100,10 80,15" fill="#F2C0BA"/>
-                    </svg>
-                </div>
-                <p class="center"> My mail & networks </p>
-            </div>
-            
-            <div class="row">
-                <div class="column_3">
-                    <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                    <a href="mailto:antoine.alaguero@inaf.it"><lord-icon
-                        src="https://cdn.lordicon.com/ebjjjrhp.json"
-                        trigger="hover"
-                        colors="primary:#DCD7D0,secondary:#F2C0BA"
-                        style="width:100px;height:100px">
-                    </lord-icon></a>
-                </div>
-                <div class="column_3">
-                    <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                    <a href="https://twitter.com/alagueroa"><lord-icon
-                        src="https://cdn.lordicon.com/lhscugaw.json"
-                        trigger="hover"
-                        colors="primary:#DCD7D0,secondary:#F2C0BA"
-                        style="width:100px;height:100px">
-                    </lord-icon></a>
-                </div>
-                <div class="column_3">
-                    <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                    <a href="https://github.com/alagueroa"><lord-icon
-                        src="https://cdn.lordicon.com/uvqdhrsk.json"
-                        trigger="hover"
-                        colors="primary:#DCD7D0,secondary:#F2C0BA"
-                        style="width:100px;height:100px">
-                    </lord-icon></a>
-                </div>
-            </div>
-        </div>
+<header class="about-head">
+  <img class="portrait" src="{{ '/assets/images/profile-small.png' | relative_url }}" width="440" height="441" alt="Portrait of Antoine Alaguero">
+  <div>
+    <h1>About</h1>
+    <p class="about-intro">I am a 27-year-old French fixed-term researcher in astrophysics, working on planet formation at INAF – Osservatorio Astrofisico di Arcetri, Italy.</p>
+    <p class="about-cv"><a href="{{ site.author.cv_pdf | relative_url }}">Download my one-page CV (PDF)</a></p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#experiences">Positions</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#conferences">Conferences and seminars</a></li>
+    <li><a href="#schools">Schools</a></li>
+    <li><a href="#others">Outreach and events</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#languages">Languages</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#publications">Publications</a></li>
+  </ul>
+</nav>
+
+<!-- Positions -->
+<section class="cv-section" id="experiences">
+  <h2>Positions</h2>
+  <ol class="timeline">
+    {% for job in site.data.positions.research %}
+    <li class="entry">
+      <p class="entry-when">{{ job.when }}</p>
+      <div class="entry-body">
+        <h3>{{ job.role }}{% if job.topic %}<span class="entry-topic">, {{ job.topic }}</span>{% endif %}</h3>
+        <p class="entry-where">{{ job.where }}</p>
+        {% if job.note %}<p>{{ job.note }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <h3 class="cv-sub">Teaching</h3>
+  <ol class="timeline">
+    {% for job in site.data.positions.teaching %}
+    <li class="entry">
+      <p class="entry-when">{{ job.when }}</p>
+      <div class="entry-body">
+        <h3>{{ job.role }}</h3>
+        <p class="entry-where">{{ job.where }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <h3 class="cv-sub">Other work</h3>
+  <ol class="timeline">
+    {% for job in site.data.positions.other %}
+    <li class="entry">
+      <p class="entry-when">{{ job.when }}</p>
+      <div class="entry-body">
+        <h3>{{ job.role }}</h3>
+        <p class="entry-where">{{ job.where }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<!-- Education -->
+<section class="cv-section" id="education">
+  <h2>Education</h2>
+  <ol class="timeline">
+    {% for edu in site.data.education %}
+    <li class="entry">
+      <p class="entry-when">{{ edu.when }}</p>
+      <div class="entry-body">
+        <h3>{{ edu.degree | join: "<br>" }}</h3>
+        <p class="entry-where">{{ edu.where }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<!-- Conferences and seminars: sorted by date, newest first, grouped by year -->
+{% assign talks = site.data.talks | sort: "start" | reverse %}
+<section class="cv-section" id="conferences">
+  <h2>Conferences and seminars</h2>
+  <ol class="timeline">
+    {% assign year = "" %}
+    {% for t in talks %}{% if t.kind != "school" %}
+    {% assign this_year = t.start | date: "%Y" %}
+    <li class="entry">
+      <p class="entry-when">{% if this_year != year %}<span class="entry-year">{{ this_year }}</span>{% assign year = this_year %}{% endif %}</p>
+      <div class="entry-body">
+        <h3>{{ t.event }}</h3>
+        <p class="entry-where">{{ t.place }}, {% include daterange.html start=t.start end=t.end %}</p>
+        {% if t.contributions %}
+        <ul class="contributions">
+          {% for c in t.contributions %}
+          <li><span class="contribution-type">{{ c.type }}</span> <cite>{{ c.title }}</cite></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </li>
+    {% endif %}{% endfor %}
+  </ol>
+</section>
+
+<!-- Schools -->
+<section class="cv-section" id="schools">
+  <h2>Schools</h2>
+  <ol class="timeline">
+    {% for t in talks %}{% if t.kind == "school" %}
+    <li class="entry">
+      <p class="entry-when">{{ t.start | date: "%Y" }}</p>
+      <div class="entry-body">
+        <h3>{{ t.event }}</h3>
+        <p class="entry-where">{{ t.place }}, {% include daterange.html start=t.start end=t.end %}</p>
+        {% if t.description %}<p>{{ t.description }}</p>{% endif %}
+      </div>
+    </li>
+    {% endif %}{% endfor %}
+  </ol>
+</section>
+
+<!-- Outreach and organisation -->
+<section class="cv-section" id="others">
+  <h2>Outreach and events</h2>
+  <h3 class="cv-sub">Outreach</h3>
+  <ol class="timeline">
+    {% for a in site.data.activities.outreach %}
+    <li class="entry">
+      <p class="entry-when">{{ a.when }}</p>
+      <div class="entry-body">
+        <h3>{{ a.what }}</h3>
+        {% if a.where %}<p class="entry-where">{{ a.where }}</p>{% endif %}
+        {% if a.details %}{{ a.details | markdownify }}{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <h3 class="cv-sub">Organisation of events</h3>
+  <ol class="timeline">
+    {% for a in site.data.activities.organisation %}
+    <li class="entry">
+      <p class="entry-when">{{ a.when }}</p>
+      <div class="entry-body">
+        <h3>{{ a.what }}</h3>
+        {% if a.where %}<p class="entry-where">{{ a.where }}</p>{% endif %}
+        {% if a.details %}{{ a.details | markdownify }}{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<!-- Expertise -->
+<section class="cv-section" id="expertise">
+  <h2>Expertise</h2>
+  <dl class="facts">
+    {% for g in site.data.skills.expertise %}
+    <div>
+      <dt>{{ g.group }}</dt>
+      <dd>{% for i in g.items %}{% if i.url %}<a href="{{ i.url }}">{{ i.name }}</a>{% else %}{{ i.name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
     </div>
-    
-    <br>
-    <br>
-    <br>
-    <h1>Browse this page to find more about :</h1>
-    
-    <div class="row">
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#languages"><lord-icon
-                    src="https://cdn.lordicon.com/wzrwaorf.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#languages">My Languages</a></div>
-            </div>
-        </div>
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#education"><lord-icon
-                    src="https://cdn.lordicon.com/eeouelif.json"
-                    trigger="loop"
-                    state="loop-cycle"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#education">My Education</a></div>
-            </div>
-        </div>
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#experiences"><lord-icon
-                    src="https://cdn.lordicon.com/qmsejndz.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#experiences">My Work Experiences</a></div>
-            </div>
-        </div>
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#skills"><lord-icon
-                    src="https://cdn.lordicon.com/jdalicnn.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#skills">My Skills</a></div>
-            </div>
-        </div>
+    {% endfor %}
+  </dl>
+</section>
+
+<!-- Languages -->
+<section class="cv-section" id="languages">
+  <h2>Languages</h2>
+  <dl class="facts">
+    {% for l in site.data.skills.languages %}
+    <div>
+      <dt>{{ l.name }}</dt>
+      <dd><span class="level" role="img" aria-label="{{ l.level }} out of 5">{% for i in (1..5) %}<span class="dot{% if i <= l.level %} on{% endif %}"></span>{% endfor %}</span></dd>
     </div>
-    
+    {% endfor %}
+  </dl>
+</section>
 
-    <div class="row">
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#others"><lord-icon
-                    src="https://cdn.lordicon.com/uecgmesg.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#others">Other relevant activities</a></div>
-            </div>
-        </div>
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#expertise"><lord-icon
-                    src="https://cdn.lordicon.com/nchegqgo.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#expertise">My Expertise</a></div>
-            </div>
-        </div>
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#publications"><lord-icon
-                    src="https://cdn.lordicon.com/lenjvibx.json"
-                    trigger="hover"
-                    state="hover-flutter"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#publications">My Publications</a></div>
-            </div>
-        </div>
-        <div class="column_4">
-            <div class="icon-container">
-                <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                <a href="#schools"><lord-icon
-                    src="https://cdn.lordicon.com/nwvemovq.json"
-                    trigger="hover"
-                    colors="primary:#DCD7D0,secondary:#F2C0BA"
-                    style="width:100px;height:100px">
-                </lord-icon></a>
-                <div class="icon-caption"><a class="icon-caption" href="#schools">Schools & Conferences</a></div>
-            </div>
-        </div>
+<!-- Skills -->
+<section class="cv-section" id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div>
+      <h3 class="cv-sub">Professional</h3>
+      {% for s in site.data.skills.professional %}
+      <h4>{{ s.name }}</h4>
+      <p>{{ s.text }}</p>
+      {% endfor %}
     </div>
- 
-
-    <h1>... or find a 1-page CV <a href="/assets/others/CV_ALAGUERO_2025.pdf" target="_blank">here</a>.</h1>
-    <br>
-    <br>
-    <br>
-
-
-    <div class="cv-box" id="languages">
-        <div class="cv-box-title">
-            <p>LANGUAGES</p>
-        </div>
-        <div class="cv-box-date">
-            <div class="progress-wrapper">
-                <div class="progress-text"><p><b>French</b></p></div>
-                <div class="progress-container">
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                </div>
-            </div>
-        </div>
-        <div class="cv-box-date">
-            <div class="progress-wrapper">
-                <div class="progress-text"><p><b>English</b></p></div>
-                <div class="progress-container">
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle"></div>
-                </div>
-            </div>
-        </div>
-        </div>
-        <div class="cv-box-date">
-            <div class="progress-wrapper">
-                <div class="progress-text"><p><b>Italian</b></p></div>
-                <div class="progress-container">
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle filled"></div>
-                    <div class="progress-circle"></div>
-                    <div class="progress-circle"></div>
-                    <div class="progress-circle"></div>
-                </div>
-            </div>
-        </div>
-        </div>
+    <div>
+      <h3 class="cv-sub">Personal</h3>
+      {% for s in site.data.skills.personal %}
+      <h4>{{ s.name }}</h4>
+      <p>{{ s.text }}</p>
+      {% endfor %}
     </div>
+  </div>
+</section>
 
-    <div class="cv-box" id="education">
-        <div class="cv-box-title">
-            <p>EDUCATION</p>
-        </div>
-        <div class="cv-box-place">
-            <p>Université Grenoble Alpes, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p>PhD in Astrophysics</p>
-        </div>
-        
-        <div class="cv-box-date">
-            <p>2022</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Master degree in Astrophysics</p>
-            <p>Magistère degree in Physics</p>
-        </div>
-        
-        <div class="cv-box-date">
-            <p>2020</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Bachelor degree in Physics</p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Lycée Camille Vernet, Valence, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>2017-2019</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Maths-Physics Preparation Programme</p>
-            <p>Magister degree in Physics</p>
-        </div>
-    </div>
-        
-
-    
-    <div class="cv-box" id="experiences">
-        <div class="cv-box-title">
-            <p>Academic work experiences</p>
-        </div>
- 
-        <div class="cv-box-place">
-            <p>Osservatorio Astrofisico di Arcetri, Arcetri, Italy</p>
-        </div>
-        <div class="cv-box-date">
-            <p>September 2026 - present</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Fixed-term researcher<br>
-            <i>Planet Formation in early-age systems</i></p>
-        </div>
- 
-        <div class="cv-box-place">
-            <p>Institut de Planétologie et d'Astrophysique de Grenoble, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>October 2025 - August 2026</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Post-doctoral researcher<br>
-            <i>Planet Formation in Multiple Systems</i></p>
-        </div>
-        
-        <div class="cv-box-date">
-            <p>October 2022 - September 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p>PhD supervised by N. Cuello & F. Ménard<br>
-            <i>Planet Formation in Multiple Systems</i></p>
-        </div>
-
-        <div class="cv-box-date">
-            <p>March 2022 - June 2022</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Internship supervised by F. Ménard & M. Benisty<br>
-            <i>Planet Formation with the ELT</i></p>
-        </div>
-
-        <div class="cv-box-date">
-            <p>June 2021 - July 2021</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Internship supervised by N. Cuello<br>
-            <i>Disc dynamics in triple systems</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Université Grenoble Alpes, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>September 2023 - January 2024</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Teaching of geometrical optics to first-year bachelor students at Université Grenoble Alpes</p>
-        </div>
-    </div>
-    
-    
-    <div class="cv-box">
-        <div class="cv-box-title">
-            <p>Other work experiences</p>
-        </div>
-        <div class="cv-box-place">
-            <p>Supermarket Intermarché, Villeneuve de Berg, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>2015 - 2018, from June to August each year</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Student job, self-service employee</p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Supermarket E. Leclerc, Aubenas, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>2019 - 2022, from June to August each year</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Student job, self-service employee</p>
-        </div>
-    </div>
-
-
-
-    
-    <div class="cv-box" id="skills">
-        <div class="cv-box-title">
-            <p>Professional Skills</p>
-        </div>
-        <div class="cv-box-date">
-            <p><b>Teamwork</b></p>
-        </div>
-        <div class="cv-box-text">
-            <p>I use to work as a member of the ERC project Stellar-MADE, which is based on a efficient communication between team members and collaborators to optimise scientific results.</p>
-        </div>
-
-        <div class="cv-box-date">
-            <p><b>Outreach<b></p>
-        </div>
-        <div class="cv-box-text">
-            <p>Talking of what I like feels natural for me. Astrophysics being one of my passions, I like to explain it in a simplified way and to make it as accessible as possible. I have taken part to several outreach initiatives, like <i>Pint of Science</i>, radio posdacts, or public observing nights.</p>
-        </div>
-        
-        <div class="cv-box-date">
-            <p><b>Bringing people together</b></p>
-        </div>
-        <div class="cv-box-text">
-            <p>Laboratories should be animated places, where people thrive and connect. I like to believe that a lively lab contributes to a research of quality. Participating to the life of the lab is my way to promote people well-being. TO date, I have been leading several initiatives at the lab-level such as weekly football plays, weekly team meetings, and yearly PhD days.</p>
-        </div>
-    </div>
-
-
-    <div class="cv-box">
-        <div class="cv-box-title">
-            <p>Personal Skills</p>
-        </div>
-        <div class="cv-box-date">
-            <p><b>Ambitious</b></p>
-        </div>
-        <div class="cv-box-text">
-            <p>From a young age, I have been captivated by the mysteries of space. The desire to study them emerged early on, evolving into a dream that has guided my academic journey. Like a dog relentlessly chasing a bone, I have at heart to put up everything I can to explore my scientific interests. This allowed me to develop a high-reaching science, promoting the quality of results rather than publishing rate.</p>
-        </div>
-
-        <div class="cv-box-date">
-            <p><b>Open-minded</b></p>
-        </div>
-        <div class="cv-box-text">
-            <p>I believe I have a lot to learn from the others, which is why I always welcome advice, feedback, and constructive criticism as essential tools for refining my work and adapt to the evolving landscape of astrophysics. Beyond my own development, I am commited to the fostering a culture of inclusivity and social justice within the academic community. In this context, I prioritise active listening and have earned a reputation as a trustworthy and reliable colleague and friend.</p>
-        </div>
-        
-        <div class="cv-box-date">
-            <p><b>Versatile</b></p>
-        </div>
-        <div class="cv-box-text">
-            <p>People like to say I can easily blend in any social group. I don't know how true this is, but I know that I can adapt quickly to new working conditions. Could it be new softwars, new collaborations, or a new workplace, I am at ease with novelty. Through time, I constituted myself a arsenal of software/techniques that helps me to cover a large variety of topics in the planet formation field.</p>
-        </div>
-    </div>
-    
-
-    <div class="cv-box" id="others">
-        <div class="cv-box-title">
-            <p>Other activities</p>
-        </div>
-        <div class="cv-box-subtitle">
-            <p>Outreach</p>
-        </div>
-
-        <div class="cv-box-place">
-            <p>Solarigraphy project, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>2024 - 2026</p>
-        </div>
-        <div class="cv-box-text">
-            <p>In collaboration with P. Michelin and the project Stellar-MADE. We developped long exposure photographs of the Sun paths. This has led to a successful <a href="https://www.osug.fr/grand-public/rendez-vous-publics/exposition-temporaire-solarigraphie-photographier-le-monde-sur-le-temps-long.html" target="_blank" rel="noopener noreferrer">public exhibition</a> in Grenoble.</p>
-            
-        <div class="cv-box-place">
-            <p>Livestream on planet formation, twitchtv/Auroralpes, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>March 2025</p>
-        </div>
-            
-        <div class="cv-box-place">
-            <p>Outreach comics on the ERC project Stellar-MADE, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>2023 - 2024</p>
-        </div>
-        <div class="cv-box-text">
-            <p>In collaboration with N. Cuello and other actors, creation of a comic explaining the main topics of the project Stellar-MADE. I have participated in a radio emission at the city level to talk about the place of science in comics based on our experience.</p>
-            
-        <div class="cv-box-place">
-            <p>Institut de Planétologie et d'Astrophysique de Grenoble, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>October 2022 - August 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Animation of public telescope sessions</p>
-        </div>
-
-        <div class="cv-box-date">
-            <p>November 2023</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Outreach seminar open to the entire laboratory</p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Pint of Science festival, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>May 2023</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Outreach presentation in a bar, in collaboration with N. Cuello</p>
-        </div>
-
-    
-        <div class="cv-box-subtitle">
-            <p>Organisation of events</p>
-        </div>
-        <div class="cv-box-place">
-            <p>Institut de Planétologie et d'Astrophysique de Grenoble, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>September 2023 - August 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Captain of the Red Star IPAG football team (>30 different players, weekly trainings, yearly university tournament, mitigated results)</p>
-        </div>
-        
-        <div class="cv-box-date">
-            <p>November 2023, November 2024</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Co-organisation of the laboratory PhD Day</p>
-        </div>
-            
-        <div class="cv-box-date">
-            <p>September 2023 - September 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p>Conducting and co-organising the ODYSSEY weekly group meetings</p>
-        </div>
-    </div>
-        
-        
-    
-    <div class="cv-box" id="expertise">
-        <div class="cv-box-title">
-            <p>Expertise</p>
-        </div>
-        <div class="cv-box-date">
-            <p><b>Codes</b></p>
-        </div>
-        <div class="cv-box-text">
-            <div class="row">
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <img src="{{ '/assets/images/python.png' | relative_url }}" alt="ORCID logo Image" height=100>
-                    </div>
-                </div>
-                
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <img src="{{ '/assets/images/fortran.png' | relative_url }}" alt="ADS logo Image" height=100>
-                    </div>
-                </div>
-            
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <img src="{{ '/assets/images/latex.png' | relative_url }}" alt="ADS logo Image" height=100>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="cv-box-date">
-            <p><b>Softwares</b></p>
-        </div>
-        <div class="cv-box-text">
-            <div class="row">
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <a href="https://phantomsph.readthedocs.io/en/latest/index.html"><img src="{{ '/assets/images/phantom.png' | relative_url }}" alt="PHANTOM logo Image" height=100></a>
-                    </div>
-                </div>
-                
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <a href="https://ipag.osug.fr/~pintec/mcfost/docs/html/overview.html"><img src="{{ '/assets/images/mcfost.png' | relative_url }}" alt="MCFOST logo Image" height=120></a>
-                    </div>
-                </div>
-            
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <a href="https://casadocs.readthedocs.io/en/stable/"><img src="{{ '/assets/images/casa.png' | relative_url }}" alt="CASA logo Image" height=80></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="cv-box-date">
-            <p><b>Techniques</b></p>
-        </div>
-        <div class="cv-box-text">
-            <p>Hydrodynamics, Radiative transfer, Interferometry Optical telescopes</p>
-        </div>
-    </div>
-
-
-    
-
-    <div class="cv-box" id="publications">
-        <div class="cv-box-title">
-            <p>Publications</p>
-        </div>
-        <div class="cv-box-date">
-            <div class="row">
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <a href="https://orcid.org/0009-0001-7840-0536"><img src="{{ '/assets/images/ORCID.png' | relative_url }}" alt="ORCID logo Image" height=100></a>
-<!--                        <p><a href="https://orcid.org/0009-0001-7840-0536">ORCID</a></p>-->
-                    </div>
-                </div>
-                
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <a href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=%20%20author%3A%22%5EAlaguero%2CA%22&sort=date%20desc%2C%20bibcode%20desc&p_=0"><img src="{{ '/assets/images/ads.png' | relative_url }}" alt="ADS logo Image" height=100></a>
-<!--                        <p><a href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=%20%20author%3A%22%5EAlaguero%2CA%22&sort=date%20desc%2C%20bibcode%20desc&p_=0">ADS</a></p>-->
-                    </div>
-                </div>
-            
-                <div class="column_3">
-                    <div class="cv-box-icon">
-                        <script src="https://cdn.lordicon.com/lordicon.js"></script>
-                        <a href="/highlights"><lord-icon
-                            src="https://cdn.lordicon.com/qhsqomjd.json"
-                            trigger="hover"
-                            colors="primary:#DCD7D0,secondary:#F2C0BA"
-                            style="width:100px;height:100px">
-                        </lord-icon></a>
-<!--                       <p><a href="/highlights">Recent highlights</a></p>-->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-        
-        
-        
-        
-    <div class="cv-box" id="schools">
-        <div class="cv-box-title">
-            <p>Schools</p>
-        </div>
-        <div class="cv-box-place">
-            <p>IRAM School, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>28 September - 2 October 2026</p>
-        </div>
-        <div class="cv-box-text">
-            <p>In-depth interferometry school, including theory, technics, data calibration, and hands-on sessions on data reduction.</p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Évry Shatzmann School, Roscoff, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>30 September - 4 October 2024</p>
-        </div>
-        <div class="cv-box-text">
-            <p>School focused on protoplanetary discs at the JWST and ELTs era, with hands-on session on the preparation of JWST proposals and spectra modelling.</p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>RED24 Astrobiology School, Le Teich, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>17 - 23 March 2024</p>
-        </div>
-        <div class="cv-box-text">
-            <p>School giving an introductory course in astrobiology</p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Dustbursters School II, Lyon, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>22 - 26 January 2024</p>
-        </div>
-        <div class="cv-box-text">
-            <p>School focused on protoplanetary discs with hands-on sessions. I learnt during these sessions how to use FARGO-3D to simulate the streaming instability.</p>
-        </div>
-    </div>
-        
-
-    <div class="cv-box">
-        <div class="cv-box-title">
-            <p>Seminars</p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>INAF - Osservatorio Astronomico di Arcetri, Arcetri, Italy</p>
-        </div>
-        <div class="cv-box-date">
-            <p>28 January 2026</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Planet formation in multiple stellar systems</i></p>
-        </div>
-    </div>
-
-
-    <div class="cv-box">
-        <div class="cv-box-title">
-            <p>Conferences</p>
-        </div>
-
-        <div class="cv-box-place">
-            <p>Discs on the Exe, Exeter, UK</p>
-        </div>
-        <div class="cv-box-date">
-            <p>27 - 31 July 2026</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed poster: Where do grains grow (or not) in binary systems? A 3D hydrodynamical approach</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Week of the French astronomy (SF2A) conference, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>22 - 26 June 2026</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Multiple systems: friends or foes of planet formation?</i><br>
-            <i>Contributed talk: Characterising protoplanetary discs with ELT/MICADO-MORFEO</i></p>
-        </div>
-
-        <div class="cv-box-place">
-            <p>8th Phantom code family users workshop, Sydney, Australia</p>
-        </div>
-        <div class="cv-box-date">
-            <p>9 - 12 June 2026</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Invited talk: Forming planets with Phantom</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Multiplicity in Young Stars, Copenhagen, Denmark</p>
-        </div>
-        <div class="cv-box-date">
-            <p>26 - 29 August 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Where do grains grow in binary systems? A 3D hydrodynamical approach</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Week of the French astronomy (SF2A) conference, Toulouse, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>1 - 4 July 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed poster: Dust growth and fragmentation in binary systems</i></p>
-        </div>
-
-        <div class="cv-box-place">
-            <p>2nd European Phantom code family users workshop, Grenoble, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>2 - 6 June 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Planet formation in multiple stellar systems</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Exo-ELT II, Fréjus Saint-Raphaël, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>24 - 26 March 2025</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Protoplanets and disc structures with ELT/MICADO-MORFEO</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>New Heights in Planet Formation, Garching, Germany</p>
-        </div>
-        <div class="cv-box-date">
-            <p>15 - 19 July 2023</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed poster: V892 Tau : a complete multi-wavelength study of a class II disc in a triple system</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>EAS 2024, Padua, Italy</p>
-        </div>
-        <div class="cv-box-date">
-            <p>1 - 5 July 2023</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: V892 Tau : a complete multi-wavelength study of a class II disc in a triple system</i><br>
-            <i>Contributed talk: Dust Growth in Binary Stars: The Path to Planet Formation in Multiple Stellar Systems</i><br>
-            <i>Contributed talk: Resolving disc structures and detecting embedded planets with ELT/MICADO+MORFEO</i></p>
-        </div>
-
-        <div class="cv-box-place">
-            <p>Exosystèmes IV, Lyon, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>30 January - 2 February 2024</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Resolving disc structures and detecting embedded planets with the ELT</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>Week of the French astronomy (SF2A) conference, Strasbourg, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>20 - 23 July 2023</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Planet formation with the ELT : detection of embedded planets</i></p>
-        </div>
-        
-        <div class="cv-box-place">
-            <p>EAS 2023, Krakow, Poland</p>
-        </div>
-        <div class="cv-box-date">
-            <p>10 - 14 July 2023</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Disc dynamics in triple systems : the case of V892 Tau</i><br>
-            <i>Contributed talk: Inferring orbits from disk kinematics in multiple systems</i></p>
-        </div>
-    
-        <div class="cv-box-place">
-            <p>Exo-ELT, Fréjus Saint-Raphaël, France</p>
-        </div>
-        <div class="cv-box-date">
-            <p>8 - 10 November 2022</p>
-        </div>
-        <div class="cv-box-text">
-            <p><i>Contributed talk: Disc observations with the ELT first generation instruments</i></p>
-        </div>
-    </div>
-
-    
-</body>
-</html>
+<!-- Publications -->
+{% assign ads = site.links | where: "label", "ADS" | first %}
+{% assign orcid = site.links | where: "label", "ORCID" | first %}
+<section class="cv-section" id="publications">
+  <h2>Publications</h2>
+  <p>Recent papers, with abstracts and PDFs, are on the <a href="{{ '/highlights/' | relative_url }}">Papers</a> page. The complete list is on <a href="{{ ads.url }}">ADS</a> and <a href="{{ orcid.url }}">ORCID</a>.</p>
+</section>

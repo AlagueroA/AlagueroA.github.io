@@ -1,76 +1,36 @@
 <!DOCTYPE html>
-	<html>
-		<head>
-			<title>{{ page.title }}</title>
-			<!-- link to main stylesheet -->
-            <link rel="stylesheet" type="text/css" href="/css/main.css">
-		</head>
-		<body>
-            <script src="https://cdn.lordicon.com/lordicon.js"></script>
-            <div class="navbar">
-                <div class="column_8">
-                    <a class="linknavbar" href="/"><lord-icon
-                        src="https://cdn.lordicon.com/laqlvddb.json"
-                        trigger="hover"
-                        state="hover-partial-roll"
-                        colors="primary:#DCD7D0,secondary:#F2C0BA"
-                        style="width:60px;height:60px">
-                    </lord-icon></a> 
-                    <a style="text-align: center; color: #DCD7D0; text-decoration: none; font-size: 22px; font-weight: 700; margin-right: 5px" href="/">Home</a>
-                </div>
-                <div class="column_8">
-                    <a class="linknavbar" href="/about"><lord-icon
-                        src="https://cdn.lordicon.com/iuaevrjs.json"
-                        trigger="hover"
-                        colors="primary:#DCD7D0,secondary:#F2C0BA"
-                        style="width:60px;height:60px">
-                    </lord-icon></a>
-                    <a style="text-align: center; color: #DCD7D0; text-decoration: none; font-size: 22px; font-weight: 700; margin-right: 5px" href="/about">About me</a>
-                </div>
-                <div class="column_8">
-                    <a class="linknavbar" href="/science"><lord-icon
-                        src="https://cdn.lordicon.com/ghhwiltn.json"
-                        trigger="hover"
-                        colors="primary:#DCD7D0,secondary:#F2C0BA"
-                        style="width:60px;height:60px">
-                    </lord-icon></a>
-                    <a style="text-align: center; color: #DCD7D0; text-decoration: none; font-size: 22px; font-weight: 700; margin-right: 5px" href="/science">My science</a>
-                </div>
-                <div class="column_8">
-                    <a class="linknavbar" href="/highlights"><lord-icon
-                        src="https://cdn.lordicon.com/qhsqomjd.json"
-                        trigger="hover"
-                        colors="primary:#DCD7D0,secondary:#F2C0BA"
-                        style="width:60px;height:60px">
-                    </lord-icon></a>
-                    <a style="text-align: center; color: #DCD7D0; text-decoration: none; font-size: 22px; font-weight: 700; margin-right: 5px" href="/highlights">Recent Highlights</a>
-                </div>
-                <div class="column_8">
-                </div>                
-                <div class="column_8">
-                </div>
-            </div>
-            
-            <br>
-            <br>
-            <br>
-            <br>
-            
-			<div class="container">
-			
-			{{ content }}
-			
-			</div><!-- /.container -->
-            
-            <br>
-            <br>
-            <br>
-            <br>
-            
-           <div class="footbar">
-                <p> Antoine Alaguero      / </p>
-                <p>      / Website supported by <a href="https://pages.github.com">Githubpages</a>      / </p>
-                <p>      / Icons powered by <a href="https://lordicon.com">Lordicon</a> </p>
-           </div>
-		</body>
-	</html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} – {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="theme-color" content="#140A2A">
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+</head>
+<body class="page-{{ page.title | slugify }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+    <nav aria-label="Main">
+      <ul>
+        {% for item in site.nav %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-foot">
+    <p>{{ site.author.name }}, {{ site.author.institute }}, {{ site.author.city }}</p>
+    <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+    <p class="site-foot-small">Built with Jekyll and hosted on <a href="https://pages.github.com">GitHub Pages</a>.</p>
+  </footer>
+</body>
+</html>

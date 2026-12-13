@@ -1,0 +1,182 @@
+# ------------------------------------------------------------------
+#  Conferences, seminars and schools, shown on the About page.
+#  Order does not matter: entries are sorted by date automatically.
+#
+#  Fields
+#    kind     conference | seminar | school
+#    event    name of the meeting
+#    place    city, country
+#    start    first day, as YYYY-MM-DD
+#    end      last day, as YYYY-MM-DD (leave out for a one-day event)
+#    contributions   (conferences and seminars) one or more of:
+#        - type: Contributed talk | Invited talk | Poster | Seminar
+#          title: "Title of the talk"
+#    description     (schools) one sentence
+# ------------------------------------------------------------------
+
+# --- Conferences ---------------------------------------------------
+
+- kind: conference
+  event: Discs on the Exe
+  place: Exeter, UK
+  start: 2026-07-27
+  end: 2026-07-31
+  contributions:
+    - type: Poster
+      title: "Where do grains grow (or not) in binary systems? A 3D hydrodynamical approach"
+
+- kind: conference
+  event: Week of the French astronomy (SF2A)
+  place: Grenoble, France
+  start: 2026-06-22
+  end: 2026-06-26
+  contributions:
+    - type: Contributed talk
+      title: "Multiple systems: friends or foes of planet formation?"
+    - type: Contributed talk
+      title: "Characterising protoplanetary discs with ELT/MICADO-MORFEO"
+
+- kind: conference
+  event: 8th Phantom code family users workshop
+  place: Sydney, Australia
+  start: 2026-06-09
+  end: 2026-06-12
+  contributions:
+    - type: Invited talk
+      title: "Forming planets with Phantom"
+
+- kind: conference
+  event: Multiplicity in Young Stars
+  place: Copenhagen, Denmark
+  start: 2025-08-26
+  end: 2025-08-29
+  contributions:
+    - type: Contributed talk
+      title: "Where do grains grow in binary systems? A 3D hydrodynamical approach"
+
+- kind: conference
+  event: Week of the French astronomy (SF2A)
+  place: Toulouse, France
+  start: 2025-07-01
+  end: 2025-07-04
+  contributions:
+    - type: Poster
+      title: "Dust growth and fragmentation in binary systems"
+
+- kind: conference
+  event: 2nd European Phantom code family users workshop
+  place: Grenoble, France
+  start: 2025-06-02
+  end: 2025-06-06
+  contributions:
+    - type: Contributed talk
+      title: "Planet formation in multiple stellar systems"
+
+- kind: conference
+  event: Exo-ELT II
+  place: Fréjus Saint-Raphaël, France
+  start: 2025-03-24
+  end: 2025-03-26
+  contributions:
+    - type: Contributed talk
+      title: "Protoplanets and disc structures with ELT/MICADO-MORFEO"
+
+- kind: conference
+  event: New Heights in Planet Formation
+  place: Garching, Germany
+  start: 2024-07-15
+  end: 2024-07-19
+  contributions:
+    - type: Poster
+      title: "V892 Tau: a complete multi-wavelength study of a class II disc in a triple system"
+
+- kind: conference
+  event: EAS 2024
+  place: Padua, Italy
+  start: 2024-07-01
+  end: 2024-07-05
+  contributions:
+    - type: Contributed talk
+      title: "V892 Tau: a complete multi-wavelength study of a class II disc in a triple system"
+    - type: Contributed talk
+      title: "Dust growth in binary stars: the path to planet formation in multiple stellar systems"
+    - type: Contributed talk
+      title: "Resolving disc structures and detecting embedded planets with ELT/MICADO+MORFEO"
+
+- kind: conference
+  event: Exosystèmes IV
+  place: Lyon, France
+  start: 2024-01-30
+  end: 2024-02-02
+  contributions:
+    - type: Contributed talk
+      title: "Resolving disc structures and detecting embedded planets with the ELT"
+
+- kind: conference
+  event: EAS 2023
+  place: Krakow, Poland
+  start: 2023-07-10
+  end: 2023-07-14
+  contributions:
+    - type: Contributed talk
+      title: "Disc dynamics in triple systems: the case of V892 Tau"
+    - type: Contributed talk
+      title: "Inferring orbits from disk kinematics in multiple systems"
+
+- kind: conference
+  event: Week of the French astronomy (SF2A)
+  place: Strasbourg, France
+  start: 2023-06-20
+  end: 2023-06-23
+  contributions:
+    - type: Contributed talk
+      title: "Planet formation with the ELT: detection of embedded planets"
+
+- kind: conference
+  event: Exo-ELT
+  place: Fréjus Saint-Raphaël, France
+  start: 2022-11-08
+  end: 2022-11-10
+  contributions:
+    - type: Contributed talk
+      title: "Disc observations with the ELT first generation instruments"
+
+# --- Seminars ------------------------------------------------------
+
+- kind: seminar
+  event: INAF – Osservatorio Astrofisico di Arcetri
+  place: Florence, Italy
+  start: 2026-01-28
+  contributions:
+    - type: Seminar
+      title: "Planet formation in multiple stellar systems"
+
+# --- Schools -------------------------------------------------------
+
+- kind: school
+  event: IRAM School
+  place: Grenoble, France
+  start: 2026-09-28
+  end: 2026-10-02
+  description: "In-depth interferometry school, including theory, techniques, data calibration, and hands-on sessions on data reduction."
+
+- kind: school
+  event: Évry Schatzman School
+  place: Roscoff, France
+  start: 2024-09-30
+  end: 2024-10-04
+  description: "School focused on protoplanetary discs in the JWST and ELT era, with hands-on sessions on the preparation of JWST proposals and spectra modelling."
+
+- kind: school
+  event: RED24 Astrobiology School
+  place: Le Teich, France
+  start: 2024-03-17
+  end: 2024-03-23
+  description: "School giving an introductory course in astrobiology."
+
+- kind: school
+  event: Dustbusters School II
+  place: Lyon, France
+  start: 2024-01-22
+  end: 2024-01-26
+  description: "School focused on protoplanetary discs with hands-on sessions, where I learnt how to use FARGO3D to simulate the streaming instability."

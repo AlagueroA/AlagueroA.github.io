@@ -1,0 +1,27 @@
+{%- comment -%}
+  One paper from _data/articles.yml.
+  Use: {% include paper.html paper=article %}            (full, with abstract)
+       {% include paper.html paper=article short=true %}  (title and links only)
+{%- endcomment -%}
+{%- assign p = include.paper -%}
+{%- assign me = site.author.name -%}
+<article class="paper">
+  <p class="paper-meta">{{ p.year }}{% if p.venue %}, {{ p.venue }}{% endif %}</p>
+  <h3 class="paper-title">{{ p.title }}</h3>
+  {%- unless include.short %}
+  <p class="paper-authors">{{ p.authors | replace: me, "<strong>Antoine Alaguero</strong>" }}</p>
+  {%- if p.abstract %}
+  <details class="paper-abstract">
+    <summary>Abstract</summary>
+    <p>{{ p.abstract }}</p>
+  </details>
+  {%- endif %}
+  {%- endunless %}
+  {%- if p.links %}
+  <p class="paper-links">
+    {%- for link in p.links %}
+    <a href="{{ link.url | relative_url }}"{% unless link.url contains '://' %}{% else %} rel="noopener"{% endunless %}>{{ link.label }}</a>
+    {%- endfor %}
+  </p>
+  {%- endif %}
+</article>
